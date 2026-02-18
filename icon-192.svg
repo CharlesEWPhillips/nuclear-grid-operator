@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="g" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#00ffd5" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#00d4aa" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#0a0c0f" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="28" fill="#0a0c0f"/>
+  <circle cx="96" cy="96" r="70" fill="url(#g)" stroke="#1f2a37" stroke-width="6"/>
+  <circle cx="96" cy="96" r="38" fill="rgba(10,12,15,0.85)" stroke="#00d4aa" stroke-width="4"/>
+  <path d="M96 52 L110 96 L96 140 L82 96 Z" fill="#00d4aa" opacity="0.9"/>
+  <text x="96" y="172" text-anchor="middle" font-family="monospace" font-size="14" fill="#94a3b8">GRID</text>
+</svg>

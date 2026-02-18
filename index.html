@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuclear Grid Operator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="timer">
+        <span class="label">TIME</span>
+        <span id="timer-display">00:00</span>
+      </div>
+      <div class="score-panel">
+        <span class="label">SCORE</span>
+        <span id="score-display">0</span>
+      </div>
+      <div class="match-panel">
+        <span class="label">GRID MATCH</span>
+        <span id="match-display">0%</span>
+      </div>
+      <div class="status-badge" id="status-badge">ONLINE</div>
+      <button id="fullscreen-btn" class="btn-icon" title="Fullscreen">⛶</button>
+    </header>
+    <div id="event-feed" class="event-feed" aria-live="polite" aria-relevant="additions text"></div>
+
+    <main class="game-layout">
+      <aside class="panel reactor-panel">
+        <h2 class="panel-title">REACTOR CORE</h2>
+        <div class="reactor-gauges">
+          <div class="gauge-wrap">
+            <canvas id="gauge-temp" width="120" height="120"></canvas>
+            <span class="gauge-label">TEMP °C</span>
+            <span id="temp-value" class="gauge-value">0</span>
+          </div>
+          <div class="gauge-wrap">
+            <canvas id="gauge-pressure" width="120" height="120"></canvas>
+            <span class="gauge-label">PRESSURE bar</span>
+            <span id="pressure-value" class="gauge-value">0</span>
+          </div>
+          <div class="gauge-wrap">
+            <canvas id="gauge-power" width="120" height="120"></canvas>
+            <span class="gauge-label">POWER MW</span>
+            <span id="power-value" class="gauge-value">0</span>
+          </div>
+        </div>
+        <div class="neutron-canvas-wrap">
+          <canvas id="neutron-canvas"></canvas>
+          <span class="flux-label">NEUTRON FLUX</span>
+        </div>
+        <div class="controls">
+          <div class="slider-row">
+            <label>Control Rods %</label>
+            <input type="range" id="rods-slider" min="0" max="100" value="70" class="slider">
+            <span id="rods-value">70</span>
+          </div>
+          <div class="slider-row">
+            <label>Coolant Pumps %</label>
+            <input type="range" id="coolant-slider" min="0" max="100" value="80" class="slider">
+            <span id="coolant-value">80</span>
+          </div>
+          <button id="scram-btn" class="btn-scram">SCRAM</button>
+        </div>
+      </aside>
+
+      <section class="panel grid-panel">
+        <h2 class="panel-title">POWER GRID</h2>
+        <div class="grid-controls">
+          <div class="credits">
+            <span class="label">CREDITS</span>
+            <span id="credits-display">0</span>
+          </div>
+          <button id="substation-btn" class="btn-small" title="Place a substation node on the grid">
+            ADD SUBSTATION (-1200)
+          </button>
+        </div>
+        <div class="grid-canvas-wrap">
+          <canvas id="grid-canvas"></canvas>
+          <div id="grid-hint">Drag between nodes to build/upgrade lines (300 MW each). Costs credits.</div>
+        </div>
+        <div class="cities-stats" id="cities-stats"></div>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-box">
+        <h1>NUCLEAR GRID OPERATOR</h1>
+        <p class="subtitle">Survive 10 minutes. Keep grid match &gt;95%. Avoid meltdown.</p>
+        <button id="start-btn" class="btn-start">START SIMULATION</button>
+        <button id="tutorial-btn" class="btn-start btn-secondary">TUTORIAL</button>
+        <div class="high-scores">
+          <span class="label">HIGH SCORES</span>
+          <ul id="high-scores-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="tutorial-overlay" class="overlay hidden">
+      <div class="overlay-box tutorial-box">
+        <h1>TUTORIAL</h1>
+        <p id="tutorial-text" class="subtitle"></p>
+        <div class="tutorial-actions">
+          <label class="tutorial-check">
+            <input id="tutorial-dontshow" type="checkbox">
+            Don't show again
+          </label>
+          <div class="tutorial-buttons">
+            <button id="tutorial-skip" class="btn-start btn-secondary">SKIP</button>
+            <button id="tutorial-next" class="btn-start">NEXT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="overlay-box gameover-box">
+        <h1 id="gameover-title">MELTDOWN</h1>
+        <p id="gameover-message"></p>
+        <p class="final-score">Score: <span id="final-score">0</span></p>
+        <button id="restart-btn" class="btn-start">RESTART</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
